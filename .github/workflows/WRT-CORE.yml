@@ -266,7 +266,7 @@ jobs:
                   tar_name=$(printf '%s' "$rel" | tr '/' '-')
 
                   awk -F'\t' -v d="$ipk_dir" '$1==d {print $2}' /tmp/sel_pairs > /tmp/ipk_list
-                  [ -s /tmp/ipk_list] || continue
+                  [ -s /tmp/ipk_list ] || continue
 
                   echo "Packaging: $ipk_dir -> ${tar_name}.tar.gz"
                   tar -czf "${OUT_DIR}/${tar_name}.tar.gz" -C "$ipk_dir" \
