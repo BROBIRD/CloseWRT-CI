@@ -259,6 +259,7 @@ CONFIG_PACKAGE_wifi-dats=y
 CONFIG_PACKAGE_wifi-scripts=y
 CONFIG_PACKAGE_wireless-regdb=y
 CONFIG_PACKAGE_wireless-tools=y
+CONFIG_PACKAGE_xray-core=m
 CONFIG_PACKAGE_TURBOACC_INCLUDE_NO_FASTPATH=y
 # CONFIG_AFALG_FALLBACK is not set
 # CONFIG_GDB is not set

@@ -226,6 +226,7 @@ jobs:
 
             find ./bin/targets/ -iregex ".*\(buildinfo\|json\|sha256sums\|packages\)$" -exec rm -rf {} +
 
+            # ---- 固件重命名（沿用第一段命名，不含 WRT_WIFI）----
             for FILE in $(find ./bin/targets/ -type f -iname "*$WRT_TARGET*") ; do
               EXT=$(basename $FILE | cut -d '.' -f 2-)
               NAME=$(basename $FILE | cut -d '.' -f 1 | grep -io "\($WRT_TARGET\).*")
@@ -235,6 +236,48 @@ jobs:
 
             find ./bin/targets/ -type f -exec mv -f {} ./upload/ \;
 
+            # ============ 新增：按目录分组打 tar.gz（先做，此时 ipk 还在 ./bin）============
+            OUT_DIR="./upload"
+            mkdir -p "$OUT_DIR"
+
+            awk -F= '/^CONFIG_PACKAGE_/ {
+                    v = $2; gsub(/"/, "", v)
+                    if (v == "y" || v == "m") { sub(/^CONFIG_PACKAGE_/, "", $1); print $1 }
+                }' ./.config | sort -u > /tmp/sel_pkgs
+
+            find ./bin -type f -name '*.ipk' -printf '%f\t%p\n' > /tmp/all_ipks
+
+            awk -F'\t' 'NR==FNR { sel[$0]=1; next }
+                { p = index($1, "_")
+                  if (!p) next
+                  name = substr($1, 1, p-1)
+                  if (name ~ /^kernel/) next
+                  if (name in sel) print $2 }
+            ' /tmp/sel_pkgs /tmp/all_ipks | sort -u > /tmp/sel_ipks
+
+            if [ -s /tmp/sel_ipks ]; then
+              awk -F/ '{ n=NF; d=$1; for (i=2;i<n;i++) d=d"/"$i; print d"\t"$n }' /tmp/sel_ipks \
+                  | sort -u > /tmp/sel_pairs
+              cut -f1 /tmp/sel_pairs | sort -u > /tmp/sel_dirs
+
+              while IFS= read -r ipk_dir; do
+                  rel="${ipk_dir#./bin}"; rel="${rel#/}"
+                  [ -n "$rel" ] || rel="root"
+                  tar_name=$(printf '%s' "$rel" | tr '/' '-')
+
+                  awk -F'\t' -v d="$ipk_dir" '$1==d {print $2}' /tmp/sel_pairs > /tmp/ipk_list
+                  [ -s /tmp/ipk_list] || continue
+
+                  echo "Packaging: $ipk_dir -> ${tar_name}.tar.gz"
+                  tar -czf "${OUT_DIR}/${tar_name}.tar.gz" -C "$ipk_dir" \
+                      --verbatim-files-from -T /tmp/ipk_list
+                  ls -lh "${OUT_DIR}/${tar_name}.tar.gz"
+              done < /tmp/sel_dirs
+            else
+              echo "::warning::未匹配到任何已选中的 ipk，跳过 tar.gz 打包"
+            fi
+
+            # ============ 保留：散 ipk 平铺（原第一段行为，放在 tar.gz 之后）============
             mkdir -p ./upload/ && \
             awk -F= '/^CONFIG_PACKAGE_/ && ($2=="m" || $2=="\"m\"") {sub(/^CONFIG_PACKAGE_/,"",$1); print $1}' ./.config \
             | while IFS= read -r pkg; do
