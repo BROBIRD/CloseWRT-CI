@@ -58,7 +58,7 @@ env:
   WRT_SOURCE: ${{inputs.WRT_SOURCE}}
   WRT_PACKAGE: ${{inputs.WRT_PACKAGE}}
   WRT_TEST: ${{inputs.WRT_TEST}}
-  WRT_SSH: ${{inputs.ssh}}
+  WRT_SSH: ${{inputs.WRT_SSH}}
 
 jobs:
   core:
