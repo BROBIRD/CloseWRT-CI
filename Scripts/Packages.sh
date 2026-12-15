@@ -148,6 +148,7 @@ popd
 
 sed -i 's|https\?://www\.remlab\.net/files/ndisc6|https://www.remlab.net/files/ndisc6/archive|g' $GITHUB_WORKSPACE/wrt/package/mtk/applications/ndisc/Makefile
 
+curl -fsSL https://gist.githubusercontent.com/BROBIRD/19c9d34021ed13c37039ea1ade57f68b/raw/023-fix-delete-saeinstance-entry-prototype.patch -o $GITHUB_WORKSPACE/wrt/package/mtk/drivers/mt_wifi/patches/023-fix-delete-saeinstance-entry-prototype.patch
 
 #更新软件包版本
 UPDATE_VERSION() {
