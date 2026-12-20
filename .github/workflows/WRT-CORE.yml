@@ -190,8 +190,11 @@ jobs:
           make download -j$(nproc)
 
       - name: SSH connection to Actions
-        uses: P3TERX/ssh2actions@v1.0.0
+        uses: owenthereal/action-upterm@v2
         if: (env.WRT_SSH == 'true' && env.WRT_SSH != 'false') || contains(github.event.action, 'ssh')
+        with:
+          ## Shut down the server if unconnected after 5 minutes.
+          wait-timeout-minutes: 5
       
       - name: Compile Firmware
         env:
