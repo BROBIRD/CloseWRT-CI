@@ -161,15 +161,6 @@ jobs:
             echo "caches missed!"
           fi
 
-          if ${{steps.check-cache.outputs.cache-hit != 'true'}}; then
-            CACHE_LIST=$(gh cache list --key "$WRT_CONFIG-$WRT_INFO" | cut -f 1)
-            for CACHE_KEY in $CACHE_LIST; do
-              gh cache delete $CACHE_KEY
-            done
-
-            echo "caches cleanup done!"
-          fi
-
       - name: Update Feeds
         run: |
           cd ./wrt/
@@ -221,6 +212,18 @@ jobs:
 
           make -j$(nproc) || make -j1 V=s
 
+      - name: Clean Old Caches
+        if: success() && env.WRT_TEST != 'true'
+        run: |
+          if [[ "${{ steps.check-cache.outputs.cache-hit }}" != "true" ]]; then
+            CACHE_LIST=$(gh cache list --key "$WRT_CONFIG-$WRT_INFO" | cut -f 1)
+            for CACHE_KEY in $CACHE_LIST; do
+              gh cache delete "$CACHE_KEY" || true
+            done
+            echo "old caches cleanup done!"
+          else
+            echo "cache hit, keep old caches"
+          fi
 
       - name: Package Firmware
         run: |
