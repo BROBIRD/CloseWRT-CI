@@ -109,7 +109,9 @@ $GITHUB_WORKSPACE/Scripts/gh-down.sh https://github.com/immortalwrt/luci/tree/ma
 
 # 补 busybox 缺失的文件
 curl -fsSL https://github.com/immortalwrt/immortalwrt/raw/refs/heads/master/package/utils/busybox/files/busybox.defaults -o $GITHUB_WORKSPACE/wrt/package/utils/busybox/files/busybox.defaults
-
+# 补 odhcpd 缺失的文件
+curl -fsSL https://github.com/immortalwrt/immortalwrt/raw/refs/heads/master/package/network/services/odhcpd/files/odhcpd.capabilities -o $GITHUB_WORKSPACE/wrt/package/network/services/odhcpd/files/odhcpd.capabilities
+curl -fsSL https://github.com/immortalwrt/immortalwrt/raw/refs/heads/master/package/network/services/odhcpd/files/odhcpd_acl.json -o $GITHUB_WORKSPACE/wrt/package/network/services/odhcpd/files/odhcpd_acl.json
 # openssl hwrng
 sed -i "/-openwrt/iOPENSSL_OPTIONS += enable-ktls '-DDEVRANDOM=\"\\\\\"/dev/urandom\\\\\"\"\'\n" $GITHUB_WORKSPACE/wrt/package/libs/openssl/Makefile
 # openssl -Os
