@@ -98,7 +98,7 @@ $GITHUB_WORKSPACE/Scripts/gh-down.sh https://github.com/immortalwrt/immortalwrt/
 
 # 更新 rust 版本
 rm -rf $GITHUB_WORKSPACE/wrt/feeds/packages/lang/rust
-$GITHUB_WORKSPACE/Scripts/gh-down.sh https://github.com/immortalwrt/packages/tree/master/lang/rust $GITHUB_WORKSPACE/wrt/feeds/packages/lang/rust
+$GITHUB_WORKSPACE/Scripts/gh-down.sh https://github.com/immortalwrt/packages/tree/54a8cd9/lang/rust $GITHUB_WORKSPACE/wrt/feeds/packages/lang/rust
 
 rm -rf $GITHUB_WORKSPACE/wrt/feeds/packages/net/zerotier
 $GITHUB_WORKSPACE/Scripts/gh-down.sh https://github.com/immortalwrt/packages/tree/master/net/zerotier $GITHUB_WORKSPACE/wrt/feeds/packages/net/zerotier
