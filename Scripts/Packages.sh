@@ -107,7 +107,8 @@ $GITHUB_WORKSPACE/Scripts/gh-down.sh https://github.com/immortalwrt/packages/tre
 rm -rf $GITHUB_WORKSPACE/wrt/feeds/luci/applications/luci-app-zerotier
 $GITHUB_WORKSPACE/Scripts/gh-down.sh https://github.com/immortalwrt/luci/tree/master/applications/luci-app-zerotier $GITHUB_WORKSPACE/wrt/feeds/luci/applications/luci-app-zerotier
 
-
+# 补 busybox 缺失的文件
+curl -fsSL https://github.com/immortalwrt/immortalwrt/raw/refs/heads/master/package/utils/busybox/files/busybox.defaults -o $GITHUB_WORKSPACE/wrt/package/utils/busybox/files/busybox.defaults
 
 # openssl hwrng
 sed -i "/-openwrt/iOPENSSL_OPTIONS += enable-ktls '-DDEVRANDOM=\"\\\\\"/dev/urandom\\\\\"\"\'\n" $GITHUB_WORKSPACE/wrt/package/libs/openssl/Makefile
