@@ -82,6 +82,11 @@ jobs:
         env:
           DEBIAN_FRONTEND: noninteractive
         run: |
+          sudo bash -c "printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d && chmod +x /usr/sbin/policy-rc.d"
+
+          sudo -E dpkg --configure -a || true
+          sudo -E apt -yqq -f install
+
           sudo -E apt -yqq purge firefox
           sudo -E apt -yqq update
           sudo -E apt -yqq full-upgrade
@@ -90,6 +95,7 @@ jobs:
           sudo -E apt -yqq clean
           sudo -E apt -yqq install dos2unix libfuse-dev
           sudo bash -c 'bash <(curl -sL https://gist.github.com/BROBIRD/c4b4ca4ee171a8d9f0bec71f8f34a2f8/raw/init_build_environment.sh)'
+          sudo rm -f /usr/sbin/policy-rc.d
           sudo -E systemctl daemon-reload
           sudo -E timedatectl set-timezone "Asia/Shanghai"
 
