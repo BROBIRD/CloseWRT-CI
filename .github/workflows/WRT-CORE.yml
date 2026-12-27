@@ -212,6 +212,13 @@ jobs:
 
           make -j$(nproc) || make -j1 V=s
 
+      - name: Debug SSH on Failure
+        if: failure()
+        uses: owenthereal/action-upterm@v2
+        with:
+          ## Shut down the server if unconnected after 10 minutes.
+          wait-timeout-minutes: 10
+
       - name: Clean Old Caches
         if: success() && env.WRT_TEST != 'true'
         run: |

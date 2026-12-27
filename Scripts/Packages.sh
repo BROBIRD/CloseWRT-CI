@@ -96,10 +96,10 @@ $GITHUB_WORKSPACE/Scripts/gh-down.sh https://github.com/immortalwrt/immortalwrt/
 rm -rf $GITHUB_WORKSPACE/wrt/package/libs/openssl
 $GITHUB_WORKSPACE/Scripts/gh-down.sh https://github.com/immortalwrt/immortalwrt/tree/master/package/libs/openssl $GITHUB_WORKSPACE/wrt/package/libs/openssl
 
-# 更新 rust 版本到1.100.1
+# 更新 rust 版本
 rm -rf $GITHUB_WORKSPACE/wrt/feeds/packages/lang/rust
 $GITHUB_WORKSPACE/Scripts/gh-down.sh https://github.com/immortalwrt/packages/tree/54a8cd9/lang/rust $GITHUB_WORKSPACE/wrt/feeds/packages/lang/rust
-sed -i -e 's/^PKG_VERSION:=.*/PKG_VERSION:=1.100.1/; s/^PKG_HASH:=.*/PKG_HASH:=0478d9d8c0e462dfc51bc277c77dab80de8f93d83a39ad8f258bf92e6678a5ad/' $GITHUB_WORKSPACE/wrt/feeds/packages/lang/rust/Makefile
+# sed -i -e 's/^PKG_VERSION:=.*/PKG_VERSION:=1.100.1/; s/^PKG_HASH:=.*/PKG_HASH:=0478d9d8c0e462dfc51bc277c77dab80de8f93d83a39ad8f258bf92e6678a5ad/' $GITHUB_WORKSPACE/wrt/feeds/packages/lang/rust/Makefile
 
 rm -rf $GITHUB_WORKSPACE/wrt/feeds/packages/net/zerotier
 $GITHUB_WORKSPACE/Scripts/gh-down.sh https://github.com/immortalwrt/packages/tree/master/net/zerotier $GITHUB_WORKSPACE/wrt/feeds/packages/net/zerotier
@@ -112,6 +112,9 @@ curl -fsSL https://github.com/immortalwrt/immortalwrt/raw/refs/heads/master/pack
 # 补 odhcpd 缺失的文件
 curl -fsSL https://github.com/immortalwrt/immortalwrt/raw/refs/heads/master/package/network/services/odhcpd/files/odhcpd.capabilities -o $GITHUB_WORKSPACE/wrt/package/network/services/odhcpd/files/odhcpd.capabilities
 curl -fsSL https://github.com/immortalwrt/immortalwrt/raw/refs/heads/master/package/network/services/odhcpd/files/odhcpd_acl.json -o $GITHUB_WORKSPACE/wrt/package/network/services/odhcpd/files/odhcpd_acl.json
+# 补 dnsmasq 缺失的文件
+curl -fsSL https://github.com/immortalwrt/immortalwrt/raw/refs/heads/master/package/network/services/dnsmasq/files/dnsmasq.capabilities -o $GITHUB_WORKSPACE/wrt/package/network/services/dnsmasq/files/dnsmasq.capabilities
+
 # openssl hwrng
 sed -i "/-openwrt/iOPENSSL_OPTIONS += enable-ktls '-DDEVRANDOM=\"\\\\\"/dev/urandom\\\\\"\"\'\n" $GITHUB_WORKSPACE/wrt/package/libs/openssl/Makefile
 # openssl -Os
